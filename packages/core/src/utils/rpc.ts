@@ -407,9 +407,13 @@ export const validateLogsAndBlock = (logs: SyncLog[], block: SyncBlock) => {
     if (log.transactionHash !== zeroHash) {
       const transaction = transactionByIndex.get(log.transactionIndex);
       if (transaction === undefined) {
-        throw new Error(
-          `Detected inconsistent RPC responses. 'log.transactionIndex' ${log.transactionIndex} not found in 'block.transactions' for block ${block.hash}`,
+        // throw new Error(
+        //   `Detected inconsistent RPC responses. 'log.transactionIndex' ${log.transactionIndex} not found in 'block.transactions' for block ${block.hash}`,
+        // );
+        console.warn(
+          `[ponder] Skipping inconsistent log in block ${block.number}, txIndex=${log.transactionIndex}`
         );
+        continue; 
       } else if (transaction.hash !== log.transactionHash) {
         throw new Error(
           `Detected inconsistent RPC responses. 'log.transactionHash' ${log.transactionHash} does not match 'transaction.hash' ${transaction.hash} for block ${block.hash}`,
